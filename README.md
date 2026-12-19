@@ -143,5 +143,5 @@ neuron.calculate({
 
 **ANN - Artificial Neural Networks**
 
-Created using Python.
+Created using Python.  
 by [Max Harper](https://github.com/maxharpercoder-commits)
