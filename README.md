@@ -6,6 +6,7 @@ ANN is designed to be simple and easy to use, allowing you to understand how neu
 ## Contents
 
 - [About ANN](#about-ann)
+- [Installation](#installation)
 - [User Guide](#user-guide)
   - [Creating a Neuron](#creating-a-neuron)
   - [Calculating a Neuron](#calculating-a-neuron)
@@ -21,6 +22,12 @@ An Artificial Neural Network consists of multiple interconnected neurons. Each n
 
 ANN provides a simple way to create these neurons, configure their behaviour and connect them together to build neural networks.
 
+## Installation
+To install the ANN python library, run the following command in the terminal:
+```bash
+pip3 install --upgrade --force-reinstall git+https://github.com/maxharpercoder-commits/ANN.git
+```
+> The `--upgrade` and `--force-reinstall` make sure everything is clean and up-to-date
 ## User Guide
 
 To use ANN, you only need to know basic Python and a little bit of special syntax.
