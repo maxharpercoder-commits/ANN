@@ -11,7 +11,7 @@ class neuron:
         self.output_node = output_node
         self.inp_len = inp_len
     def calculate(self, input):
-        nodeThread = threading.Thread(target=self.wait_then_calc, args = [self, input])
+        nodeThread = threading.Thread(target=self.wait_then_calc, args = [input])
         nodeThread.start()
     def wait_then_calc(self, input):
         inputs = {}
