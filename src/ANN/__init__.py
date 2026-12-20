@@ -16,7 +16,8 @@ class neuron:
     def wait_then_calc(self, input):
         inputs = {}
         if len(inputs) < self.inp_len:
-            inputs.append(input)
+            for k,v in input.items():
+                inputs[k] = v
         else:
             self.do_calc(inputs)
     def do_calc(self,inputs):
