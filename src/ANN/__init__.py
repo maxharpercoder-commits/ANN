@@ -1,23 +1,24 @@
 import math
 import matplotlib.pyplot as plt
-import threaing
+import threading
 import time
+import sys
 class neuron:
-    def __init__(self, function, output, bias, output_node, inp_len):
+    def __init__(self, function, outputs, bias, output_node, inp_len):
         self.function = function
         self.outputs = outputs
         self.bias = bias
         self.output_node = output_node
         self.inp_len = inp_len
     def calculate(self, input):
-        nodeThread = threading.Thred(targer=wait_then_calc, args = [self, input])
+        nodeThread = threading.Thred(targer=self.wait_then_calc, args = [self, input])
         nodeThread.start()
     def wait_then_calc(self, input):
         inputs = {}
-        if len(inps) < self.inp_len:
+        if len(inputs) < self.inp_len:
             inputs.append(input)
         else:
-            do_calc(inputs)
+            self.do_calc(inputs)
     def do_calc(self,inputs):
         function = self.function
         outputs = self.outputs
@@ -43,7 +44,8 @@ class neuron:
         elif function == "sigmoid":
             out = 1/(1+math.exp(-total))
             if output_node:
-                global ANNoutput = out
+                global ANNoutput
+                ANNoutput = out
             else:
                 self.send(out)
         else:
@@ -54,24 +56,24 @@ class neuron:
         for k, v in self.outputs.items():
             k.calculate({info: v})
 class data_analysys:
-    def __init__(data_dict_list):
+    def __init__(self, data_dict_list):
         self.ddl = data_dict_list
     def TFscatterplot(self):
         fig, ax = plt.subplots()
-        for item in range(2)
+        for item in range(2):
             scatters = self.ddl[item].items()
-            for k,v in sactters:
+            for k,v in scatters:
                 ax.scatter(k, v, color = self.color_true_false(str(item)), s=20)
-    def color_true_false(item)
+    def color_true_false(item):
         if item == "0":
             return "green"
         elif item == "1":
             return "red"
 class classifyer_8I1O4HL:
-    def __init__(weights, biases):
+    def __init__(self, weights, biases):
         self.weights = weights
         self.biases = biases
-        self.N1l1 = neuron("sigmoid", {self.N1l2: self.weights[0], self,N2l2: self.weights[1], self.N3l2: self.weights[2], self.N4l2: self.weights[3]}, self.biases[0], False, 8)
+        self.N1l1 = neuron("sigmoid", {self.N1l2: self.weights[0], self.N2l2: self.weights[1], self.N3l2: self.weights[2], self.N4l2: self.weights[3]}, self.biases[0], False, 8)
         self.N2l1 = neuron("sigmoid", {self.N1l2: self.weights[4], self.N2l2: self.weights[5], self.N3l2: self.weights[6], self.N4l2: self.weights[7]}, self.biases[1], False, 8)
         self.N3l1 = neuron("sigmoid", {self.N1l2: self.weights[8], self.N2l2: self.weights[9], self.N3l2: self.weights[10], self.N4l2: self.weights[11]}, self.biases[2], False, 8)
         self.N4l1 = neuron("sigmoid", {self.N1l2: self.weights[12], self.N2l2: self.weights[13], self.N3l2: self.weights[14], self.N4l2: self.weights[15]}, self.biases[3], False, 8)
@@ -174,7 +176,7 @@ def demo():
     print("| Createing a neuron:           |")
     print("| ++python+++++++++++++++++++++ |")
     print("| |1 neuron = ANN.neuron(     | |")
-    print("| |. function, // "sigmoid"   | |")
+    print("| |. function, // \"sigmoid\"   | |")
     print("| |. output, // {neuron}      | |")
     print("| |. bias // 4                | |")
     print("| |. output_node) // True     | |")
