@@ -4,6 +4,16 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ANN"
-version = "0.1.0"
+version = "0.1.1"
+description = "ANN is a python library that makes using Artificial Neural Networks (ANNs for short) very easy and simple"
+readme = "README.md"
 requires-python = ">=3.8"
-dependencies = []
+authors = [
+  { name = "Max Harper" }
+]
+dependencies = [
+    "matplotlib"
+]
+
+[project.urls]
+Homepage = "https://github.com"
