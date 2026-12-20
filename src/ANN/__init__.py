@@ -56,6 +56,8 @@ class neuron:
     def send(self, info):
         for k, v in self.outputs.items():
             k.calculate({info: v})
+    def output():
+        return self.ANNoutput
 class data_analysys:
     def __init__(self, data_dict_list):
         self.ddl = data_dict_list
