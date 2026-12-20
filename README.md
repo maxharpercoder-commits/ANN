@@ -27,7 +27,7 @@ To install the ANN python library, run the following command in the terminal:
 ```bash
 pip3 install --upgrade --force-reinstall git+https://github.com/maxharpercoder-commits/ANN.git
 ```
-> The `--upgrade` and `--force-reinstall` make sure everything is clean and up-to-date
+> The `--upgrade` and `--force-reinstall` make sure everything is clean and up-to-date.  
 > Note: if you would like to be able to install it by `pip3 install ANN`, just say and I'll have a look at what I can do
 ## User Guide
 
